@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: localstack_dynamodb
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=dynamodb
+      - DEFAULT_REGION=us-west-2
+    volumes:
+      - localstack-data:/var/lib/localstack
+    networks:
+      - app-network
+
+  # --- NEW GUI SERVICE ---
+  dynamodb-admin:
+    image: aaronshaf/dynamodb-admin
+    ports:
+      - "8001:8001"
+    environment:
+      # Connects internally to the 'localstack' service on port 4566
+      - DYNAMO_ENDPOINT=http://localstack:4566
+      - AWS_REGION=us-west-2
+      - AWS_ACCESS_KEY_ID=local
+      - AWS_SECRET_ACCESS_KEY=local
+    depends_on:
+      - localstack
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  localstack-data:

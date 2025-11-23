@@ -1,0 +1,26 @@
+# --- Spring Boot Application Configuration ---
+server:
+  port: 8080
+
+spring:
+  application:
+    name: fraud-risk-service
+
+# --- AWS DynamoDB Configuration for LocalStack ---
+# These settings redirect the AWS SDK client away from the public AWS cloud
+# to your locally running Docker container (LocalStack) on port 4566.
+
+cloud:
+  aws:
+    # Set to a fixed region; required by the SDK but doesn't matter locally
+    region:
+      static: us-west-2
+
+    # DynamoDB Endpoint: Points to LocalStack's endpoint for DynamoDB
+    dynamo:
+      endpoint: http://localhost:4566
+
+    # Dummy Credentials: Required by the SDK, but LocalStack ignores them
+    credentials:
+      access-key: local
+      secret-key: local

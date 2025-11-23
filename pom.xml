@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    
+    <!-- Parent dependency for Spring Boot (using a recent stable version) -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version> 
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    
+    <groupId>com.timjtch</groupId>
+    <artifactId>fraud-risk-microservice</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>Fraud Risk Microservice</name>
+    <description>High-throughput transaction risk analysis service.</description>
+    <properties>
+        <java.version>21</java.version>
+        <!-- Define the version for the Spring Cloud AWS BOM -->
+        <spring-cloud-aws.version>3.0.4</spring-cloud-aws.version>
+        <!-- Define the latest compatible version for the AWS SDK (BOM) -->
+        <aws-java-sdk.version>2.20.126</aws-java-sdk.version> 
+    </properties>
+    
+    <dependencies>
+        <!-- 1. Core Web and REST API Dependency -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+    
+        <!-- 2. Security Dependency (Essential for fintech APIs) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- 3. Validation Dependency (Needed for jakarta.validation imports) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        
+        <!-- 4. DynamoDB and AWS Integration Dependencies (Starter) -->
+        <dependency>
+            <groupId>io.awspring.cloud</groupId>
+            <artifactId>spring-cloud-aws-starter-dynamodb</artifactId>
+        </dependency>
+
+        <!-- 5. FIX: Explicitly add the AWS SDK for DynamoDB (service client) -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>dynamodb</artifactId>
+        </dependency>
+
+		<dependency>
+    		<groupId>software.amazon.awssdk</groupId>
+    		<artifactId>dynamodb-enhanced</artifactId>
+		</dependency>
+
+        <!-- 6. Utility Dependency for cleaner code (Lombok) -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Testing dependencies -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- This section manages dependency versions for AWS components using BOMs -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- Spring Cloud AWS BOM -->
+            <dependency>
+                <groupId>io.awspring.cloud</groupId>
+                <artifactId>spring-cloud-aws-dependencies</artifactId>
+                <version>${spring-cloud-aws.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+             <!-- AWS SDK BOM (FIX: Ensures all sub-module versions are compatible) -->
+            <dependency>
+                <groupId>software.amazon.awssdk</groupId>
+                <artifactId>bom</artifactId>
+                <version>${aws-java-sdk.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
